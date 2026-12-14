@@ -430,13 +430,7 @@ find('early').onsubmit=async e=>{
  opening.querySelector('h1').hidden=true;
  opening.querySelector('h1 + p').hidden=true;
  find('audioSwitch').style.display='none';
- const link=document.createElement('a');
- link.href='https://www.youtube.com/watch?v=BbeeuzU5Qc8';
- link.target='_blank';
- link.rel='noopener noreferrer';
- link.style.color='var(--accent)';
- link.textContent='Original en YouTube ↗';
- opening.append(player,link);
+ opening.append(player);
  prepareVideo();
  player.play().catch(()=>{
   if(!player.paused)return;
