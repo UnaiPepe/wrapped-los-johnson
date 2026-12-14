@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; frame-src https://www.youtube-nocookie.com">
 <meta name="robots" content="noindex,nofollow"><title>Wrapped Los Johnson · 2026</title>
 <style>*{box-sizing:border-box}body,h1,p{margin:0}svg{display:block;width:100%}button{cursor:pointer}#premiere{display:none}.locked main,.locked nav,.locked #hint{display:none!important}
 body.locked{background:#0d0e10}
@@ -396,8 +396,33 @@ find('early').onsubmit=async e=>{
  try{
  const bytes=new TextEncoder().encode(find('password').value.trim());
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
- if(hash==='7b7dc48aef6dcc0bde822aed93fe8a520f2a9368891fe462e51e547024c025c5')unlock();
+ if(hash==='7b7dc48aef6dcc0bde822aed93fe8a520f2a9368891fe462e51e547024c025c5'){unlock();showVideo()}
  else{chime('error');find('feedback').textContent='Esa no es. Prueba otra vez.';find('password').select()}
  }catch{find('feedback').textContent='Abre el archivo en Chrome o Edge para usar la clave.'}
 };
+function showVideo(){
+ if(find('meme'))return;
+ const opening=document.querySelector('.opening');
+ opening.querySelector('.art').hidden=true;
+ opening.querySelector('.art').style.display='none';
+ opening.querySelector('h1').hidden=true;
+ opening.querySelector('h1 + p').hidden=true;
+ find('audioSwitch').style.display='none';
+ const player=document.createElement('iframe');
+ player.id='meme';
+ player.title='Josh Hutcherson | Whistle';
+ player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+ player.allowFullscreen=true;
+ player.referrerPolicy='strict-origin-when-cross-origin';
+ player.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0;margin:20px auto';
+ player.src='https://www.youtube-nocookie.com/embed/BbeeuzU5Qc8?autoplay=1&playsinline=1&rel=0';
+ const link=document.createElement('a');
+ link.href='https://www.youtube.com/watch?v=BbeeuzU5Qc8';
+ link.target='_blank';
+ link.rel='noopener noreferrer';
+ link.style.color='var(--accent)';
+ link.textContent='Ver en YouTube ↗';
+ opening.append(player,link);
+}
+
 </script></body></html>
