@@ -134,6 +134,9 @@ body.locked,.locked #premiere{background:var(--paper);color:var(--ink)}
  [data-theme=zaraguti] .opening{padding-top:45px;width:min(85vw,420px)}
 }
 @media(max-width:370px){[data-theme=perez] .opening p{font-size:14px}}
+#digits{grid-template-columns:1.45fr 1fr 1fr}
+#digits>div:first-child .flipUnit{aspect-ratio:1.682}
+#digits>div:first-child b{font-size:39.31cqw}
 </style>
 <body class="locked" data-theme="johnson">
 <div id="premiere" role="region" aria-label="Cuenta atrás para el estreno">
@@ -351,7 +354,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(b&&!['audioSwitch','prev','next','flip'].includes(b.id)&&!b.closest('#early,.mixer,.phoneActions,[data-i],#watch,#restore,#reset'))chime('select');
 },true);
-const digitNodes=['Días','Horas','Minutos','Segundos'].map(label=>{
+const digitNodes=['Horas','Minutos','Segundos'].map(label=>{
  const unit=document.createElement('div');unit.innerHTML=`<div class="flipUnit"></div><span>${label}</span>`;find('digits').append(unit);return unit.firstChild;
 });
 function drawDigit(el,n){
@@ -361,7 +364,7 @@ function drawDigit(el,n){
  el.innerHTML=`<div class="tophalf"><b>${s}</b></div><div class="bottomhalf"><b>${s}</b></div>`+(old?`<div class="bottomhalf previous"><b>${old}</b></div><div class="tophalf falling"><b>${old}</b></div><div class="bottomhalf arriving"><b>${s}</b></div>`:'');
 }
 // Un solo golpe por segundo, incluso cuando caen varias pestañas a la vez.
-const seconds=digitNodes[3];
+const seconds=digitNodes[2];
 function clockSound(){
  if(document.body.classList.contains('locked'))chime(Number(seconds.dataset.value)%2?'tic':'tac');
 }
@@ -379,12 +382,12 @@ function tick(){
  if(!find('notice').hidden)return;
  const t=Math.max(0,Math.ceil((debut-Date.now())/1000));
  if(!t){find('notice').textContent='El Wrapped todavía no está listo. Vuelve pronto.';unlock();return}
- const digits=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60];
+ const digits=[Math.floor(t/3600),Math.floor(t/60)%60,t%60];
  const last=seconds.dataset.value;
  digits.forEach((v,i)=>drawDigit(digitNodes[i],v));
  if(last&&last!==seconds.dataset.value&&matchMedia('(prefers-reduced-motion: reduce)').matches)clockSound();
  ticker=setTimeout(tick,Math.max(1,debut-Date.now()-(t-1)*1000));
- find('digits').setAttribute('aria-label',`${digits[0]} días, ${digits[1]} horas, ${digits[2]} minutos y ${digits[3]} segundos`);
+ find('digits').setAttribute('aria-label',`${digits[0]} horas, ${digits[1]} minutos y ${digits[2]} segundos`);
 }
 tick();
 document.addEventListener('visibilitychange',()=>{if(document.body.classList.contains('locked'))tick()});
