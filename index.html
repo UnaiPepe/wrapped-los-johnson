@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c1abff">
+<title>Rap Los Johnson · 2026</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#1c1432;--bg:#c1abff;--accent:#c0ff38;--paper:#fffbee;margin:0;background:var(--bg);color:var(--ink);font:16px Arial,sans-serif;min-height:100svh;display:grid;place-items:center;text-align:center;padding:32px 16px}
+main{width:min(100%,660px);min-width:0}
+header,.date,small{font:bold 13px/1.4 'Courier New',monospace;letter-spacing:.1em}
+header{display:flex;align-items:center;gap:14px;justify-content:center}
+header:before,header:after{content:'';height:4px;border-block:2px solid;flex:1}
+svg{display:block;width:min(78vw,43vh,380px);margin:clamp(16px,4vh,44px) auto 0;overflow:visible}
+.record{transform-origin:180px 87px;animation:spin 15s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.record{animation:none}}
+h1{font:1000 clamp(32px,10.2vw,76px)/1 Arial,sans-serif;letter-spacing:-.07em;margin:.18em 0 .35em;position:relative}
+.date{display:inline-block;background:var(--ink);color:var(--paper);padding:7px 15px;transform:rotate(-2deg);font-size:clamp(13px,3vw,17px)}
+.zone{margin:12px 0 0;font-size:13px}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(7px,2vw,16px);margin:clamp(22px,4vh,48px) auto;width:min(100%,540px)}
+.clock div{background:var(--paper);border:2px solid;border-radius:14px;box-shadow:3px 4px var(--ink);padding:12px 0}
+b{display:block;font:900 clamp(32px,9vw,62px)/1 Arial;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+small{font-size:clamp(10px,2.4vw,13px)}
+form{margin:auto;max-width:380px}
+label,h2{display:block;font-weight:bold;font-size:18px;margin:0 0 12px;letter-spacing:-.025em}
+.row{display:flex;border:2px solid;border-radius:40px;background:var(--paper);box-shadow:3px 4px;overflow:hidden}
+input,button{font:inherit;border:0;color:inherit;padding:15px 20px;background:none}
+input{min-width:0;flex:1}
+button{background:var(--ink);color:var(--paper);font-weight:bold;cursor:pointer}
+button:hover{color:var(--bg)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:-5px}
+p{margin:12px 0 0}
+#feedback{min-height:20px;font-weight:bold;font-size:14px}
+section{padding:16px;background:var(--paper);border:2px solid;border-radius:18px;box-shadow:4px 4px;margin:24px auto;max-width:420px}
+section h2{font-size:25px;margin:0}
+[hidden]{display:none}
+</style>
+<main>
+<header>CHAT WRAPPED &nbsp; / &nbsp; 2026</header>
+<svg viewBox="0 0 360 174" role="img" aria-label="Rap">
+<g class="record" fill="var(--ink)">
+<circle cx="180" cy="87" r="85"/>
+<g fill="none" stroke="var(--paper)" opacity=".32">
+<circle cx="180" cy="87" r="78"/><circle cx="180" cy="87" r="72"/><circle cx="180" cy="87" r="66"/><circle cx="180" cy="87" r="60"/><circle cx="180" cy="87" r="54"/>
+<path d="M116 55Q127 32 150 22M244 119Q233 142 210 152" stroke-width="9"/>
+</g><circle cx="180" cy="87" r="41" fill="var(--accent)"/>
+</g>
+<path fill="var(--accent)" stroke="var(--ink)" stroke-width="3" d="M45 25Q49 59 76 61Q48 65 45 97Q41 65 15 61Q42 57 45 25ZM314 82Q317 117 348 120Q317 124 314 157Q311 124 282 120Q311 117 314 82Z"/>
+<path transform="translate(0 1)" fill="var(--ink)" d="M68 109l6 17 17 5-17 5-6 17-5-17-17-5 17-5ZM302 8l5 17 17 5-17 5-5 17-5-17-17-5 17-5Z"/>
+<g transform="rotate(-10 180 87)" stroke="var(--ink)" stroke-width="8" paint-order="stroke" font-family="Arial,sans-serif" font-weight="1000" font-style="italic" font-size="100" text-anchor="middle" letter-spacing="-8">
+<text x="175" y="126" fill="var(--ink)">RAP</text><text x="175" y="119" fill="var(--paper)">RAP</text>
+</g></svg>
+<h1>Los Johnson</h1>
+<time class="date" datetime="2026-12-18T21:15:00+01:00">18 DIC 2026 · 21:15</time>
+<p class="zone">Hora peninsular española</p>
+<div class="clock" role="timer" aria-label="Cuenta atrás">
+<div><b>00</b><small>DÍAS</small></div><div><b>00</b><small>HORAS</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEG</small></div>
+</div>
+<form autocomplete="off">
+<label for="key">¿Adivinas la contraseña?</label>
+<div class="row"><input id="key" type="password" placeholder="Contraseña" required maxlength="120" aria-describedby="feedback"><button>Entrar →</button></div>
+<p id="feedback" role="status"></p>
+</form>
+<section hidden role="status"><h2>¡Has acertado!</h2><p>El Wrapped todavía no está listo. Vuelve pronto para verlo.</p></section>
+</main>
+<script>
+const form=document.querySelector('form'),key=document.querySelector('input'),feedback=document.querySelector('#feedback');
+const notice=document.querySelector('section'),clock=document.querySelector('.clock'),digits=clock.querySelectorAll('b');
+const target=Date.parse(document.querySelector('time').dateTime);
+function tick(){
+ const t=Math.max(0,Math.ceil((target-Date.now())/1000));
+ if(!t){
+  clock.hidden=form.hidden=true;
+  notice.querySelector('h2').textContent='¡Ya llegó la hora!';
+  notice.hidden=false;
+  return;
+ }
+ [Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60].forEach((n,i)=>digits[i].textContent=String(n).padStart(2,'0'));
+ setTimeout(tick,Math.max(1,target-Date.now()-(t-1)*1000));
+}
+tick();
+key.oninput=()=>feedback.textContent='';
+form.onsubmit=async e=>{
+ e.preventDefault();
+ const encode=s=>new TextEncoder().encode(s);
+ const value=key.value;
+ try{
+  const secret=await crypto.subtle.importKey('raw',encode(value.trim().normalize('NFC')),'PBKDF2',false,['deriveBits']);
+  const result=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:encode('7c8968641d123e7d13428b1cedd2760e'),iterations:600000},secret,256);
+  if(value!==key.value||form.hidden)return;
+  if(Array.from(new Uint8Array(result),n=>n.toString(16).padStart(2,'0')).join('')==='e1cb897d40df823945d84f707140d89d9df03601ab28cb7c05a22b2696da4340'){
+   key.value='';form.hidden=true;notice.hidden=false;
+  }else{feedback.textContent='Esa no es. ¡Prueba otra vez!';key.select()}
+ }catch{feedback.textContent='Abre la página con HTTPS en un navegador actualizado.'}
+};
+</script>
+</html>
+
