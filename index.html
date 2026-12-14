@@ -51,9 +51,9 @@ button{transition:background .16s,transform .15s,color .15s}button:active{transf
  .locked #early label{font-size:13px}
  .locked #feedback{margin-top:3px;min-height:16px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.falling,.arriving,.previous{display:none}}[data-theme=perez]{--paper:#e5edf1;--ink:#132e4a;--muted:#415b70;--plate:#193c60;--digit:#fffaf0;--accent:#af3426;--button:#fffaf0}
-[data-theme=zaraguti]{--paper:#0e352c;--ink:#ffedc9;--muted:#cad3b9;--plate:#f5e5bf;--digit:#153c32;--accent:#ff9968;--button:#292513}
-[data-theme=johnson]{--paper:#211f20;--ink:#fff5da;--muted:#d0c8b7;--plate:#f75836;--digit:#201c1a;--accent:#ff6746;--button:#201c1a}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.falling,.arriving,.previous{display:none}}[data-theme=perez]{--paper:#e2edfa;--ink:#163976;--muted:#264d86;--plate:#204D96;--digit:#fffbee;--accent:#bb3027;--button:#fffbee}
+[data-theme=zaraguti]{--paper:#acface;--ink:#084b37;--muted:#125840;--plate:#ffad73;--digit:#163d30;--accent:#094d38;--button:#fff9ae}
+[data-theme=johnson]{--paper:#0d0e10;--ink:#fafafa;--muted:#b4b4bf;--plate:#33333b;--digit:#fafafa;--accent:#baff48;--button:#101015}
 body.locked,.locked #premiere{background:var(--paper);color:var(--ink)}
 .opening{width:min(90vw,740px,94vh);padding:75px 0 24px}
 .brand,.locked #audioSwitch{position:absolute;top:24px;line-height:24px}
@@ -97,23 +97,61 @@ body.locked,.locked #premiere{background:var(--paper);color:var(--ink)}
  #early button{height:36px}
 }
 
+[data-theme=johnson] #premiere{background:radial-gradient(ellipse at 50% 35%,#24232b,#141419 45%,#0b0b0d 85%)}
+[data-theme=johnson] .tophalf{background:linear-gradient(#38383f,#26262d)}
+[data-theme=johnson] .bottomhalf{background:linear-gradient(#34343b,#24242b)}
+[data-theme=perez] #premiere:before,[data-theme=perez] #premiere:after{content:'';position:fixed;inset:0 0 auto;height:9px;background:repeating-linear-gradient(-55deg,#194888 0 17px,#fffbed 17px 33px,#d54736 33px 50px,#fffbed 50px 66px)}
+[data-theme=perez] #premiere:after{top:auto;bottom:0}
+[data-theme=perez] .opening{position:relative;width:min(87vw,660px);padding:0;text-align:left;margin:100px auto 70px}
+[data-theme=perez] .brand{position:fixed;top:28px}
+.post{position:absolute;right:0;top:-6%;width:32%;transform:rotate(3deg)}
+[data-theme=perez] h1{font:bold italic clamp(68px,16vw,120px)/.95 Georgia,serif;letter-spacing:-.08em}
+[data-theme=perez] h1 em{display:block;font:normal clamp(27px,6vw,48px)/1 Georgia,serif;letter-spacing:-.04em}
+[data-theme=perez] .opening p{font:normal clamp(15px,3vw,21px)/1.4 'Courier New',monospace;letter-spacing:-.045em;border-bottom:1px solid;padding:7px 0}
+[data-theme=perez] #digits{text-align:center}
+[data-theme=perez] #early{margin:0;width:100%;max-width:none;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+[data-theme=perez] #early label{margin:0;flex:1 1 240px}
+[data-theme=perez] #early>div{flex:1 1 260px;min-width:0}
+[data-theme=perez] #early[hidden]{display:none}
+[data-theme=perez] #feedback{width:100%;margin:0}
+[data-theme=zaraguti] .opening{width:min(90vw,670px);padding-top:95px}
+.fiesta{width:100%;margin:auto auto -25%;pointer-events:none}
+[data-theme=zaraguti] h1{position:relative;font:900 clamp(43px,12vw,92px)/1 'Arial Black',Arial,sans-serif;letter-spacing:-.065em;transform:rotate(-4deg);color:#084d37;text-shadow:2px 3px #fff3a1}
+[data-theme=zaraguti] h1 em{display:block;font:bold italic clamp(24px,6.6vw,48px)/.9 Georgia,serif;letter-spacing:-.055em}
+[data-theme=zaraguti] .opening p{font:600 clamp(15px,3.8vw,20px)/1.35 Arial,sans-serif;margin-top:clamp(22px,4vw,36px)}
+[data-theme=zaraguti] #digits>div:nth-child(2){--plate:#ff9eb0}
+[data-theme=zaraguti] #digits>div:nth-child(3){--plate:#fff097}
+[data-theme=zaraguti] #digits>div:nth-child(4){--plate:#c5b4ff}
+[data-theme=zaraguti] .flipUnit{box-shadow:2px 3px var(--ink);outline:2px solid var(--ink)}
+[data-theme=zaraguti] .flipUnit:after{background:var(--ink)}
+[data-theme=zaraguti] #early>div{background:#fffae5;border:2px solid var(--ink)}
+[data-theme=zaraguti] #feedback{color:#883313}
+@media(max-height:550px){
+ .fiesta,.post{display:none}
+ [data-theme=zaraguti] h1,[data-theme=perez] h1{font-size:38px}
+ .opening h1 em{display:inline!important;font-size:inherit!important}
+ [data-theme=perez] .opening{margin:65px auto 20px;width:min(85vw,450px)}
+ [data-theme=zaraguti] .opening{padding-top:45px;width:min(85vw,420px)}
+}
+@media(max-width:370px){[data-theme=perez] .opening p{font-size:14px}}
 </style>
 <body class="locked" data-theme="johnson">
 <div id="premiere" role="region" aria-label="Cuenta atrás para el estreno">
  <div class="opening">
   <div class="brand">Wrapped <span>2026</span></div><svg class="art" viewBox="0 0 220 100" aria-hidden="true">
-<g transform="rotate(-9 92 44)"><path fill="#fff5da" d="M38 9h98v57H73L49 85V66H38Z"/>
-<path stroke="#211f20" stroke-width="6" d="M54 26h62M54 39h35M54 52h22"/></g>
-<g transform="rotate(8 142 60)"><path fill="#fa5939" stroke="#211f20" stroke-width="5" d="M94 25h90v53h-11v18l-25-18H94Z"/>
-<path stroke="#211f20" stroke-width="6" d="M113 47v9m12-17v26m13-33v39m13-30v22m13-17v11"/></g>
+<g transform="rotate(-9 92 44)"><path fill="#fafafa" d="M38 9h98v57H73L49 85V66H38Z"/>
+<path stroke="#141419" stroke-width="6" d="M54 26h62M54 39h35M54 52h22"/></g>
+<g transform="rotate(8 142 60)"><path fill="#baff48" stroke="#141419" stroke-width="5" d="M94 25h90v53h-11v18l-25-18H94Z"/>
+<path stroke="#141419" stroke-width="6" d="M113 47v9m12-17v26m13-33v39m13-30v22m13-17v11"/></g>
 </svg>
+
 <h1>Los Johnson<span>.</span></h1><p>El Wrapped más importante del año</p>
   <div id="digits" role="timer" aria-live="off"></div>
   <form id="early" autocomplete="off">
    <label for="password">Si adivináis la contraseña os doy un pin</label>
    <div><input id="password" type="password" autocomplete="off" placeholder="Contraseña" required maxlength="100" spellcheck="false"><button aria-label="Entrar">→</button></div>
    <small role="status" id="feedback"></small>
-  </form><p id="notice" role="status" hidden>El Wrapped todavía no está listo. Vuelve pronto.</p>
+  </form><p id="notice" role="status" hidden>Hay una cuenta atrás por algo, chicos.</p>
  </div>
 </div>
 <button id="audioSwitch" type="button" aria-pressed="false"></button>
@@ -340,7 +378,7 @@ function tick(){
  clearTimeout(ticker);
  if(!find('notice').hidden)return;
  const t=Math.max(0,Math.ceil((debut-Date.now())/1000));
- if(!t){unlock();return}
+ if(!t){find('notice').textContent='El Wrapped todavía no está listo. Vuelve pronto.';unlock();return}
  const digits=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60];
  const last=seconds.dataset.value;
  digits.forEach((v,i)=>drawDigit(digitNodes[i],v));
