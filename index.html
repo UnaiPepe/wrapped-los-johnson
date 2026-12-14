@@ -6,9 +6,9 @@
 body.locked{background:#0d0e10}
 .locked #premiere{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 50% 35%,#24232b 0%,#141419 45%,#0b0b0d 85%);color:#fafafa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .opening{width:min(90vw,850px);padding:56px 0 32px;text-align:center;margin:auto}
-.seal{width:clamp(48px,8vh,78px);margin:0 auto 2.4vh;transform:rotate(-12deg);filter:drop-shadow(0 6px 25px #baff4817)}
+.seal{width:clamp(48px,8vh,78px);margin:0 auto 2.4vh;transform:rotate(-12deg);filter:drop-shadow(0 6px 25px #c0ff3817)}
 .opening h1{font:700 clamp(42px,6.6vw,82px)/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:-.067em}
-.opening h1 span{color:#baff48}.opening p{color:#b4b4bf;font-size:clamp(14px,1.8vw,20px);margin:16px 0 0;letter-spacing:-.025em}
+.opening h1 span{color:#bcff4a}.opening p{color:#b4b4bf;font-size:clamp(14px,1.8vw,20px);margin:16px 0 0;letter-spacing:-.025em}
 #digits{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.2vw,16px);margin:clamp(26px,6.4vh,74px) 0}
 #digits>div>span{display:block;color:#a6a6b0;font-size:clamp(11px,1.45vw,16px);margin-top:14px;font-weight:500;letter-spacing:.01em}
 .flipUnit{position:relative;aspect-ratio:1.04;perspective:700px;border-radius:12%;background:#09090b;box-shadow:0 12px 28px #0005,0 1px 2px #0007;container-type:inline-size}
@@ -51,11 +51,63 @@ button{transition:background .16s,transform .15s,color .15s}button:active{transf
  .locked #early label{font-size:13px}
  .locked #feedback{margin-top:3px;min-height:16px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.falling,.arriving,.previous{display:none}}</style>
-<body class="locked" data-theme="original">
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.falling,.arriving,.previous{display:none}}[data-theme=perez]{--paper:#e5edf1;--ink:#132e4a;--muted:#415b70;--plate:#193c60;--digit:#fffaf0;--accent:#af3426;--button:#fffaf0}
+[data-theme=zaraguti]{--paper:#0e352c;--ink:#ffedc9;--muted:#cad3b9;--plate:#f5e5bf;--digit:#153c32;--accent:#ff9968;--button:#292513}
+[data-theme=johnson]{--paper:#211f20;--ink:#fff5da;--muted:#d0c8b7;--plate:#f75836;--digit:#201c1a;--accent:#ff6746;--button:#201c1a}
+body.locked,.locked #premiere{background:var(--paper);color:var(--ink)}
+.opening{width:min(90vw,740px,94vh);padding:75px 0 24px}
+.brand,.locked #audioSwitch{position:absolute;top:24px;line-height:24px}
+.brand{left:4vw;font:bold 21px/24px Arial;letter-spacing:-1.3px}
+.brand span{font:13px monospace;letter-spacing:0;border-left:1px solid;padding-left:9px;margin-left:4px;vertical-align:2px}
+.locked #audioSwitch{right:4vw;background:none;color:var(--ink);border:0;border-radius:0;padding:0;font:14px/24px Arial}
+.locked #audioSwitch:hover{color:var(--accent)}
+.art{height:clamp(74px,14vh,155px);width:100%;margin:0 auto 2vh}
+.opening h1{font:normal clamp(34px,min(11.6vw,9.5vh),88px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.055em}
+.opening h1 span{display:none}
+.opening p{font:italic clamp(17px,2.4vw,25px)/1.25 Georgia,serif;letter-spacing:-.023em;color:var(--muted);margin:10px 0 0}
+#digits{margin:clamp(28px,5vh,58px) auto;gap:clamp(6px,1vw,12px);max-width:660px}
+.flipUnit,.flipUnit>div{border-radius:3px;box-shadow:none;background:var(--plate);color:var(--digit)}
+.flipUnit{aspect-ratio:1.16}
+.flipUnit .bottomhalf{background:color-mix(in srgb,var(--plate),black 5%)}
+.flipUnit b{font:700 57cqw/1 Arial;letter-spacing:-.06em}
+.flipUnit:after{background:var(--paper);height:1px;top:50%}
+#digits>div>span{font:600 clamp(10px,1.3vw,12px)/1.3 'Courier New',monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);margin-top:12px}
+#early{max-width:335px}
+#early label,#early input,#early input::placeholder{color:var(--ink)}
+#early label{font-size:15px;margin-bottom:15px}
+#early>div{background:transparent;padding:0;border:1px solid var(--muted);border-radius:2px}
+#early>div:focus-within{box-shadow:0 0 0 1px var(--accent);border-color:var(--accent)}
+#early input::placeholder{color:var(--muted)}
+#early button,#early button:hover{border-radius:0;background:var(--accent);color:var(--button);height:46px;width:54px;font:26px Arial;transform:none}
+#early button:hover{filter:brightness(1.12)}
+#feedback{color:var(--accent)}
+[data-theme=johnson] h1{font:900 clamp(32px,min(10.8vw,9.5vh),90px)/1 'Arial Black',Arial,sans-serif;letter-spacing:-.045em;text-transform:uppercase}
+[data-theme=johnson] .opening p{font:normal clamp(16px,2.2vw,22px)/1.25 Arial;letter-spacing:-.03em}
+[data-theme=johnson] .art{height:clamp(65px,11vh,116px)}
+@media(max-width:600px){
+ .brand,.locked #audioSwitch{top:18px}
+ .opening{padding-top:65px}
+ #digits>div>span{letter-spacing:.04em}
+ #early label{font-size:14px}
+}
+@media(max-height:550px){
+ .art{display:none}.opening{padding-top:50px;width:min(78vw,420px)}
+ .brand,.locked #audioSwitch{top:10px}
+ #digits{margin:15px 0}.opening h1{font-size:34px}
+ #early button{height:36px}
+}
+
+</style>
+<body class="locked" data-theme="johnson">
 <div id="premiere" role="region" aria-label="Cuenta atrás para el estreno">
  <div class="opening">
-  <div class="seal" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="39" fill="#baff48"/><path d="M21 25l11 11m0-11L21 36m26-11 11 11m0-11L47 36M19 46q20 32 42 0" fill="none" stroke="#19191c" stroke-width="5" stroke-linecap="round"/></svg></div><h1>Los Johnson<span>.</span></h1><p>El Wrapped más importante del año</p>
+  <div class="brand">Wrapped <span>2026</span></div><svg class="art" viewBox="0 0 220 100" aria-hidden="true">
+<g transform="rotate(-9 92 44)"><path fill="#fff5da" d="M38 9h98v57H73L49 85V66H38Z"/>
+<path stroke="#211f20" stroke-width="6" d="M54 26h62M54 39h35M54 52h22"/></g>
+<g transform="rotate(8 142 60)"><path fill="#fa5939" stroke="#211f20" stroke-width="5" d="M94 25h90v53h-11v18l-25-18H94Z"/>
+<path stroke="#211f20" stroke-width="6" d="M113 47v9m12-17v26m13-33v39m13-30v22m13-17v11"/></g>
+</svg>
+<h1>Los Johnson<span>.</span></h1><p>El Wrapped más importante del año</p>
   <div id="digits" role="timer" aria-live="off"></div>
   <form id="early" autocomplete="off">
    <label for="password">Si adivináis la contraseña os doy un pin</label>
