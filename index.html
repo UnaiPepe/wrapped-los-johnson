@@ -1,100 +1,310 @@
 <!doctype html>
-<html lang="es">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#c1abff">
-<title>Rap Los Johnson · 2026</title>
-<style>
-*{box-sizing:border-box}
-body{--ink:#1c1432;--bg:#c1abff;--accent:#c0ff38;--paper:#fffbee;margin:0;background:var(--bg);color:var(--ink);font:16px Arial,sans-serif;min-height:100svh;display:grid;place-items:center;text-align:center;padding:32px 16px}
-main{width:min(100%,660px);min-width:0}
-header,.date,small{font:bold 13px/1.4 'Courier New',monospace;letter-spacing:.1em}
-header{display:flex;align-items:center;gap:14px;justify-content:center}
-header:before,header:after{content:'';height:4px;border-block:2px solid;flex:1}
-svg{display:block;width:min(78vw,43vh,380px);margin:clamp(16px,4vh,44px) auto 0;overflow:visible}
-.record{transform-origin:180px 87px;animation:spin 15s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.record{animation:none}}
-h1{font:1000 clamp(32px,10.2vw,76px)/1 Arial,sans-serif;letter-spacing:-.07em;margin:.18em 0 .35em;position:relative}
-.date{display:inline-block;background:var(--ink);color:var(--paper);padding:7px 15px;transform:rotate(-2deg);font-size:clamp(13px,3vw,17px)}
-.zone{margin:12px 0 0;font-size:13px}
-.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(7px,2vw,16px);margin:clamp(22px,4vh,48px) auto;width:min(100%,540px)}
-.clock div{background:var(--paper);border:2px solid;border-radius:14px;box-shadow:3px 4px var(--ink);padding:12px 0}
-b{display:block;font:900 clamp(32px,9vw,62px)/1 Arial;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
-small{font-size:clamp(10px,2.4vw,13px)}
-form{margin:auto;max-width:380px}
-label,h2{display:block;font-weight:bold;font-size:18px;margin:0 0 12px;letter-spacing:-.025em}
-.row{display:flex;border:2px solid;border-radius:40px;background:var(--paper);box-shadow:3px 4px;overflow:hidden}
-input,button{font:inherit;border:0;color:inherit;padding:15px 20px;background:none}
-input{min-width:0;flex:1}
-button{background:var(--ink);color:var(--paper);font-weight:bold;cursor:pointer}
-button:hover{color:var(--bg)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:-5px}
-p{margin:12px 0 0}
-#feedback{min-height:20px;font-weight:bold;font-size:14px}
-section{padding:16px;background:var(--paper);border:2px solid;border-radius:18px;box-shadow:4px 4px;margin:24px auto;max-width:420px}
-section h2{font-size:25px;margin:0}
-[hidden]{display:none}
-</style>
-<main>
-<header>CHAT WRAPPED &nbsp; / &nbsp; 2026</header>
-<svg viewBox="0 0 360 174" role="img" aria-label="Rap">
-<g class="record" fill="var(--ink)">
-<circle cx="180" cy="87" r="85"/>
-<g fill="none" stroke="var(--paper)" opacity=".32">
-<circle cx="180" cy="87" r="78"/><circle cx="180" cy="87" r="72"/><circle cx="180" cy="87" r="66"/><circle cx="180" cy="87" r="60"/><circle cx="180" cy="87" r="54"/>
-<path d="M116 55Q127 32 150 22M244 119Q233 142 210 152" stroke-width="9"/>
-</g><circle cx="180" cy="87" r="41" fill="var(--accent)"/>
-</g>
-<path fill="var(--accent)" stroke="var(--ink)" stroke-width="3" d="M45 25Q49 59 76 61Q48 65 45 97Q41 65 15 61Q42 57 45 25ZM314 82Q317 117 348 120Q317 124 314 157Q311 124 282 120Q311 117 314 82Z"/>
-<path transform="translate(0 1)" fill="var(--ink)" d="M68 109l6 17 17 5-17 5-6 17-5-17-17-5 17-5ZM302 8l5 17 17 5-17 5-5 17-5-17-17-5 17-5Z"/>
-<g transform="rotate(-10 180 87)" stroke="var(--ink)" stroke-width="8" paint-order="stroke" font-family="Arial,sans-serif" font-weight="1000" font-style="italic" font-size="100" text-anchor="middle" letter-spacing="-8">
-<text x="175" y="126" fill="var(--ink)">RAP</text><text x="175" y="119" fill="var(--paper)">RAP</text>
-</g></svg>
-<h1>Los Johnson</h1>
-<time class="date" datetime="2026-12-18T21:15:00+01:00">18 DIC 2026 · 21:15</time>
-<p class="zone">Hora peninsular española</p>
-<div class="clock" role="timer" aria-label="Cuenta atrás">
-<div><b>00</b><small>DÍAS</small></div><div><b>00</b><small>HORAS</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEG</small></div>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<meta name="robots" content="noindex,nofollow"><title>Wrapped Los Johnson · 2026</title>
+<style>*{box-sizing:border-box}body,h1,p{margin:0}svg{display:block;width:100%}button{cursor:pointer}#premiere{display:none}.locked main,.locked nav,.locked #hint{display:none!important}
+body.locked{background:#0d0e10}
+.locked #premiere{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 50% 35%,#24232b 0%,#141419 45%,#0b0b0d 85%);color:#fafafa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.opening{width:min(90vw,850px);padding:56px 0 32px;text-align:center;margin:auto}
+.seal{width:clamp(48px,8vh,78px);margin:0 auto 2.4vh;transform:rotate(-12deg);filter:drop-shadow(0 6px 25px #baff4817)}
+.opening h1{font:700 clamp(42px,6.6vw,82px)/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:-.067em}
+.opening h1 span{color:#baff48}.opening p{color:#b4b4bf;font-size:clamp(14px,1.8vw,20px);margin:16px 0 0;letter-spacing:-.025em}
+#digits{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.2vw,16px);margin:clamp(26px,6.4vh,74px) 0}
+#digits>div>span{display:block;color:#a6a6b0;font-size:clamp(11px,1.45vw,16px);margin-top:14px;font-weight:500;letter-spacing:.01em}
+.flipUnit{position:relative;aspect-ratio:1.04;perspective:700px;border-radius:12%;background:#09090b;box-shadow:0 12px 28px #0005,0 1px 2px #0007;container-type:inline-size}
+.flipUnit>div{height:50%;width:100%;position:absolute;overflow:hidden;left:0;backface-visibility:hidden;box-sizing:border-box;box-shadow:inset 0 0 0 1px #ffffff12}
+.tophalf{top:0;background:linear-gradient(#38383f,#26262d);border-radius:11cqw 11cqw 2cqw 2cqw;transform-origin:center bottom}
+.bottomhalf{bottom:0;background:linear-gradient(#34343b,#24242b);border-radius:2cqw 2cqw 11cqw 11cqw;transform-origin:center top}
+.flipUnit b{position:absolute;inset:0;display:grid;place-items:center;height:200%;font:600 61cqw/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.065em;padding-right:.055em}
+.bottomhalf b{top:-100%}.flipUnit:after{content:'';position:absolute;top:calc(50% - 1px);left:0;right:0;height:2px;background:#0a0a0c;z-index:5}
+.falling{animation:fold .26s ease-in both}.arriving{animation:unfold .31s .26s ease-out both}.previous{animation:conceal .57s step-end both}
+@keyframes conceal{to{visibility:hidden}}
+@keyframes fold{to{transform:rotateX(-90deg);filter:brightness(.5)}}@keyframes unfold{from{transform:rotateX(90deg);filter:brightness(.65)}to{transform:rotateX(0)}}
+#early{max-width:308px;width:86%;margin:auto}
+#early label{font-size:14px;color:#b8b8bf;display:block;margin-bottom:12px}
+#early>div{display:flex;align-items:center;padding:5px;border:1px solid #ffffff24;background:#ffffff09;border-radius:30px}
+#early>div:focus-within{border-color:#baff48;box-shadow:0 0 0 3px #baff4818}
+#early input{background:none;border:none;color:white;outline:none;padding:0 16px;font:16px 'Segoe UI',sans-serif;min-width:0;flex:1}
+#early input::placeholder{color:#9999a4}
+#early button{border:0;border-radius:50%;width:38px;height:38px;background:#f3f3f4;color:#101015;font-size:22px;padding:0}#early button:hover{background:#baff48;transform:scale(1.05)}
+#feedback{display:block;min-height:22px;font:14px 'Segoe UI',sans-serif;text-transform:none;color:#ffa792;margin-top:8px}
+#audioSwitch{position:fixed;top:20px;right:24px;display:flex;align-items:center;gap:8px;z-index:12;border:1px solid #ffffff25;background:#24242b;color:#fafafa;border-radius:32px;font:14px 'Segoe UI',sans-serif;padding:9px 16px}
+#audioSwitch svg{width:18px;height:18px}body:not(.locked) #audioSwitch{top:auto;bottom:15px;right:12px}
+@media(max-width:900px){body:not(.locked) #audioSwitch{position:static;margin:auto;padding:6px;grid-row:3}body:not(.locked) main{width:min(97vw,calc((100dvh - 132px)*1.77778))}body:not(.locked) #audioSwitch span{display:none}}
+@media(max-height:550px){.opening{width:min(84vw,440px);padding:14px 0}.seal{display:none}.opening h1{font-size:34px}.opening p{margin-top:6px}#digits{margin:14px 0}#digits>div>span{margin-top:5px}#early label{margin-bottom:4px}#audioSwitch{right:6px;top:6px}}
+button{transition:background .16s,transform .15s,color .15s}button:active{transform:scale(.965)}
+@media screen and (max-width:1000px),screen and (max-height:550px){
+ .locked #audioSwitch{top:12px;right:12px;font-size:13px}
+ .locked .opening{max-width:min(91vw,100dvh)}
+ .locked #early{width:min(100%,324px)}
+}
+@media screen and (max-width:660px), screen and (max-width:850px) and (orientation:portrait){
+}
+@media screen and (max-width:359px){
+}
+@media screen and (max-width:850px) and (orientation:portrait){
+}
+@media screen and (max-height:550px){
+ .locked .opening{padding:10px 0 2px;width:min(78vw,104dvh)}
+ .locked #audioSwitch{top:6px;right:6px;padding:9px}
+ .locked #audioSwitch span{display:none}
+ .locked #early label{font-size:13px}
+ .locked #feedback{margin-top:3px;min-height:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.falling,.arriving,.previous{display:none}}</style>
+<body class="locked" data-theme="original">
+<div id="premiere" role="region" aria-label="Cuenta atrás para el estreno">
+ <div class="opening">
+  <div class="seal" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="39" fill="#baff48"/><path d="M21 25l11 11m0-11L21 36m26-11 11 11m0-11L47 36M19 46q20 32 42 0" fill="none" stroke="#19191c" stroke-width="5" stroke-linecap="round"/></svg></div><h1>Los Johnson<span>.</span></h1>
+  <div id="digits" role="timer" aria-live="off"></div>
+  <form id="early" autocomplete="off">
+   <label for="password">Si adivináis la contraseña os doy un pin</label>
+   <div><input id="password" type="password" autocomplete="off" placeholder="Contraseña" required maxlength="100" spellcheck="false"><button aria-label="Entrar">→</button></div>
+   <small role="status" id="feedback"></small>
+  </form><p id="notice" role="status" hidden>El Wrapped todavía no está listo. Vuelve pronto.</p>
+ </div>
 </div>
-<form autocomplete="off">
-<label for="key">¿Adivinas la contraseña?</label>
-<div class="row"><input id="key" type="password" placeholder="Contraseña" required maxlength="120" aria-describedby="feedback"><button>Entrar →</button></div>
-<p id="feedback" role="status"></p>
-</form>
-<section hidden role="status"><h2>¡Has acertado!</h2><p>El Wrapped todavía no está listo. Vuelve pronto para verlo.</p></section>
-</main>
-<script>
-const form=document.querySelector('form'),key=document.querySelector('input'),feedback=document.querySelector('#feedback');
-const notice=document.querySelector('section'),clock=document.querySelector('.clock'),digits=clock.querySelectorAll('b');
-const target=Date.parse(document.querySelector('time').dateTime);
-function tick(){
- const t=Math.max(0,Math.ceil((target-Date.now())/1000));
- if(!t){
-  clock.hidden=form.hidden=true;
-  notice.querySelector('h2').textContent='¡Ya llegó la hora!';
-  notice.hidden=false;
-  return;
+<button id="audioSwitch" type="button" aria-pressed="false"></button>
+<script>let soundOn=false,ac,masterGain,lastHover=-1,hasChosen=false;
+let hoverBlockedUntil=0,hoverTarget=null;
+function pauseHover(){hoverBlockedUntil=performance.now()+240;hoverTarget=null}
+const samples=new Map();
+// El escape y la caja resuenan solo unos milisegundos. La misma pieza
+// suena igual en cada vuelta, sin cambiar de tono al recorrer las gráficas.
+const voices={
+ A:['Original','Clic fino, seco y brillante.'],
+ B:['Nogal','Golpe cálido con un poco de madera.'],
+ C:['Fieltro','Más grave, suave y apagado.'],
+ D:['Acero','Reloj de pared con eco de aula vacía.']
+};
+const mix=(document.body.dataset.mix||'DCB').split('');
+// Respuesta del material. Altura de la caja, brillo, cola, ataque, peso y resonancia.
+const material={A:[1,1,1,1,0,1],B:[.76,.75,1.18,.68,.38,1],C:[.57,.54,1.26,.33,.68,.83],D:[.8,.92,1.14,.91,.39,1.23]};
+function stroke(name,body,metal,decay,rebound,voice){
+ const [pitch,brightness,tail,attack,mass,ring]=material[voice];
+ body*=pitch;metal*=brightness;decay*=tail;
+ const low=({tic:242,tac:185,key:161,lever:124,brush:206})[name]*ring;
+ const rate=ac.sampleRate,buffer=ac.createBuffer(1,Math.ceil(rate*.105),rate);
+ const data=buffer.getChannelData(0);
+ let seed=38127,previous=0,peak=0;
+ for(let i=0;i<data.length;i++){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  const noise=seed/2147483648-1,edge=noise-previous;
+  previous=noise;
+  const t=i/rate,u=t-rebound;
+  const mode=(f,d,s)=>Math.sin(2*Math.PI*f*s)*Math.exp(-s/d);
+  const contact=.24*edge*Math.exp(-t/.0016)+.36*mode(metal,.003,t)+.18*mode(metal*1.83,.002,t);
+  const box=.43*mode(body,decay,t)+.27*mode(body*1.52,decay*.66,t)+.12*noise*Math.exp(-t/.005);
+  const stop=u<0?0:.32*mode(body*.86,decay*.78,u)+(.24*edge+.23*Math.sin(2*Math.PI*metal*.78*u))*Math.exp(-u/.002);
+  const cabinet=mass*(mode(low,.018,t)+.48*mode(low*1.78,.011,t)+.18*noise*Math.exp(-t/.008));
+  const catchNoise=voice==='D'&&u>0?.2*mode(metal*1.16,.004,u):0;
+  data[i]=(contact*attack+box+stop*attack+cabinet+catchNoise)*Math.min(1,t/.00025)*Math.min(1,(data.length-i)/(rate*.012));
+  peak=Math.max(peak,Math.abs(data[i]));
  }
- [Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60].forEach((n,i)=>digits[i].textContent=String(n).padStart(2,'0'));
- setTimeout(tick,Math.max(1,target-Date.now()-(t-1)*1000));
+ for(let i=0;i<data.length;i++)data[i]/=peak;
+ samples.set(name,buffer);
+}
+
+// Reloj de pared. Un impulso del motor, el engranaje y el tope de la aguja
+// excitan la misma carcasa hueca en los dos sentidos del movimiento.
+function classroomClock(tic){
+ const rate=ac.sampleRate,frames=Math.ceil(rate*.93);
+ const buffer=ac.createBuffer(2,frames,rate);
+ const left=buffer.getChannelData(0),right=buffer.getChannelData(1);
+ const dry=new Float32Array(Math.ceil(.145*rate));
+ let seed=tic?9351:7652;
+ const noise=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2147483648-1);
+ const gear=tic?[[3550,.0028,.27],[2090,.004,.39],[1286,.006,.25],[794,.008,.18]]:
+                [[2820,.003,.22],[1620,.004,.31],[940,.006,.29],[590,.009,.29]];
+ const casing=[[218,.019,tic?.10:.17],[386,.015,tic?.15:.21],[672,.011,.16],[1093,.009,.095],[2350,.004,.065]];
+ function impact(offset,volume,speed){
+  const first=Math.round(rate*offset);
+  const modes=[...gear.map(([hz,decay,gain])=>[hz*speed,decay,gain]),...casing];
+  let low=0;
+  for(let i=0;i<.112*rate;i++){
+   const t=i/rate,x=noise();
+   low+=(x-low)*.56;
+   let v=(.24*x+.32*low)*Math.exp(-t/.0023);
+   for(const [hz,decay,gain] of modes)v+=gain*Math.sin(2*Math.PI*hz*t)*Math.exp(-t/decay);
+   dry[first+i]+=v*volume*Math.min(1,t/.00015);
+  }
+ }
+ impact(0,.27,1.24);
+ impact(tic?.006:.008,1,1);
+ impact(tic?.014:.019,.29,.88);
+ impact(tic?.022:.027,.105,1.09);
+ // Sonido directo centrado y primeras reflexiones de paredes, suelo y techo.
+ // El desfase entre canales solo afecta a los reflejos.
+ left.set(dry);right.set(dry);
+ for(const [ms,pan,gain,cut] of [[7.2,-.33,.29,7200],[13.1,.48,.31,6800],[21.7,-.6,-.26,5900],
+  [34.3,.52,.24,4900],[47.6,-.27,.20,4300],[65.4,.31,-.18,3700],[87.1,-.38,.13,3200],[111.3,.19,.085,2800]]){
+  const l=Math.round((ms+pan*.43)*rate/1000),r=Math.round((ms-pan*.43)*rate/1000);
+  const alpha=1-Math.exp(-2*Math.PI*cut/rate);
+  let y=0;
+  for(let i=0;i<dry.length;i++){
+   y+=alpha*(dry[i]-y);
+   left[l+i]+=y*gain*(1-pan*.45);right[r+i]+=y*gain*(1+pan*.45);
+  }
+ }
+ // Ocho retardos de longitudes distintas dispersan el eco del aula.
+ // La realimentación ortogonal conserva la energía antes de la absorción.
+ const lengths=[.0187,.0233,.0299,.0317,.0371,.0419,.0473,.0539];
+ const lines=lengths.map(s=>new Float32Array(Math.round(s*rate)));
+ const loss=lengths.map(s=>10**(-3*s/1.41)),filtered=new Float32Array(8);
+ const alpha=1-Math.exp(-2*Math.PI*5500/rate);
+ for(let i=0;i<frames;i++){
+  let sum=0;
+  for(let j=0;j<8;j++){
+   const line=lines[j];
+   filtered[j]+=(line[i%line.length]-filtered[j])*alpha;
+   sum+=filtered[j];
+  }
+  const input=i<dry.length?dry[i]*.49:0;
+  for(let j=0;j<8;j++){
+   const line=lines[j];
+   line[i%line.length]=input*(j%3===0?-1:1)+loss[j]*(filtered[j]-sum*.25);
+  }
+  const mid=(filtered[0]-filtered[1]+filtered[2]+filtered[3]-filtered[4]+filtered[5]-filtered[6]+filtered[7])*.29;
+  const side=(filtered[0]+filtered[1]-filtered[2]+filtered[3]+filtered[4]-filtered[5]-filtered[6]-filtered[7])*.16;
+  left[i]+=mid+side;right[i]+=mid-side;
+ }
+ let peak=0;
+ for(let i=0;i<frames;i++)peak=Math.max(peak,Math.abs(left[i]),Math.abs(right[i]));
+ for(let i=0;i<frames;i++){
+  const scale=Math.min(1,(frames-i)/(.11*rate))/peak;
+  left[i]*=scale;right[i]*=scale;
+ }
+ return buffer;
+}
+let classroomPair;
+function tune(){
+ if(!ac)return;
+ if(mix[0]==='D'){
+  classroomPair??=[classroomClock(true),classroomClock(false)];
+  samples.set('tic',classroomPair[0]);samples.set('tac',classroomPair[1]);
+ }else{
+  stroke('tic',870,3290,.007,.0042,mix[0]);
+  stroke('tac',625,2460,.008,.0051,mix[0]);
+ }
+ stroke('key',390,2030,.012,.009,mix[1]);
+ stroke('lever',235,1270,.015,.015,mix[2]);
+ stroke('brush',550,2250,.008,.006,mix[1]);
+}
+function enableAudio(){
+ if(!window.AudioContext)return;
+ if(!ac){
+  ac=new AudioContext();
+  masterGain=ac.createGain();masterGain.connect(ac.destination);
+  masterGain.gain.value=.62;
+  tune();ac.onstatechange=soundLabel;
+ }
+ soundOn=true;
+ masterGain.gain.setTargetAtTime(.62,ac.currentTime,.004);
+ if(ac.state!=='running')ac.resume().then(soundLabel).catch(soundLabel);
+ soundLabel();
+}
+function chime(kind='hover'){
+ if(!ac||!soundOn||document.hidden)return;
+ const now=ac.currentTime;
+ if(kind==='hover'){
+  if(performance.now()<hoverBlockedUntil||now-lastHover<.075)return;
+  lastHover=now;
+ }
+ function play(sample,volume,delay=0){
+  const source=ac.createBufferSource(),gain=ac.createGain();
+  source.buffer=samples.get(sample);gain.gain.value=volume;
+  source.connect(gain);gain.connect(masterGain);source.start(now+delay);
+ }
+ switch(kind){
+  case 'tic':case 'tac':play(kind,.49);break;
+  case 'hover':play('brush',.15);break;
+  case 'type':play('key',.27);break;
+  case 'open':play('key',.46);play('lever',.7,.095);play('brush',.3,.145);break;
+  case 'error':play('lever',.46);play('lever',.33,.09);break;
+  case 'flip':play('key',.4);play('lever',.51,.062);break;
+  case 'move':play('lever',.5);break;
+  default:play('key',.45);
+ }
+}
+
+
+const debut=Date.parse('2026-12-18T21:15:00+01:00');
+const find=id=>document.getElementById(id);
+function soundLabel(){
+ const b=find('audioSwitch'),on=soundOn&&ac?.state==='running';
+ b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/>${on?'<path d="M16 8q4 4 0 8M19 5q7 7 0 14"/>':'<path d="m16 9 6 6m0-6-6 6"/>'}</svg><span>${on?'Sonido':'Activar sonido'}</span>`;
+ b.setAttribute('aria-pressed',String(on));b.title=on?'Silenciar efectos':'Activar sonido';
+ b.setAttribute('aria-label',b.title);
+}
+soundLabel();
+find('audioSwitch').onclick=()=>{
+ hasChosen=true;
+ if(soundOn&&ac?.state==='running'){
+  soundOn=false;masterGain.gain.setTargetAtTime(0,ac.currentTime,.004);soundLabel();
+ }else{enableAudio();chime('select')}
+};
+for(const ev of ['pointerdown','keydown','pointerup'])document.addEventListener(ev,e=>{
+ if(e.target.closest?.('#audioSwitch')||hasChosen&&!soundOn)return;
+ if(!ac||ac.state!=='running')enableAudio();
+},true);
+find('password').addEventListener('input',()=>{chime('type');find('feedback').textContent=''});
+// Los cambios de diapositiva también generan pointerover con el ratón inmóvil.
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'||e.buttons||(!e.movementX&&!e.movementY))return;
+ const b=e.target.closest('button,input[type=checkbox]');
+ if(b&&b!==hoverTarget&&!b.disabled&&!b.closest('.mixer'))chime();
+ hoverTarget=b;
+});
+document.addEventListener('pointerdown',pauseHover,true);
+document.addEventListener('keydown',pauseHover,true);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(b&&!['audioSwitch','prev','next','flip'].includes(b.id)&&!b.closest('#early,.mixer,.phoneActions,[data-i],#watch,#restore,#reset'))chime('select');
+},true);
+const digitNodes=['Días','Horas','Minutos','Segundos'].map(label=>{
+ const unit=document.createElement('div');unit.innerHTML=`<div class="flipUnit"></div><span>${label}</span>`;find('digits').append(unit);return unit.firstChild;
+});
+function drawDigit(el,n){
+ const s=String(n).padStart(2,'0'),old=el.dataset.value;
+ if(s===old)return;
+ el.dataset.value=s;
+ el.innerHTML=`<div class="tophalf"><b>${s}</b></div><div class="bottomhalf"><b>${s}</b></div>`+(old?`<div class="bottomhalf previous"><b>${old}</b></div><div class="tophalf falling"><b>${old}</b></div><div class="bottomhalf arriving"><b>${s}</b></div>`:'');
+}
+// Un solo golpe por segundo, incluso cuando caen varias pestañas a la vez.
+const seconds=digitNodes[3];
+function clockSound(){
+ if(document.body.classList.contains('locked'))chime(Number(seconds.dataset.value)%2?'tic':'tac');
+}
+seconds.addEventListener('animationend',e=>{
+ if(e.animationName==='unfold'&&e.target.classList.contains('arriving'))clockSound();
+});
+let ticker;
+function unlock(){
+ if(!document.body.classList.contains('locked'))return;
+ clearTimeout(ticker);find('password').value='';find('feedback').textContent='';
+ find('early').hidden=true;find('digits').style.display='none';find('notice').hidden=false;chime('open');
+}
+function tick(){
+ clearTimeout(ticker);
+ if(!find('notice').hidden)return;
+ const t=Math.max(0,Math.ceil((debut-Date.now())/1000));
+ if(!t){unlock();return}
+ const digits=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60];
+ const last=seconds.dataset.value;
+ digits.forEach((v,i)=>drawDigit(digitNodes[i],v));
+ if(last&&last!==seconds.dataset.value&&matchMedia('(prefers-reduced-motion: reduce)').matches)clockSound();
+ ticker=setTimeout(tick,Math.max(1,debut-Date.now()-(t-1)*1000));
+ find('digits').setAttribute('aria-label',`${digits[0]} días, ${digits[1]} horas, ${digits[2]} minutos y ${digits[3]} segundos`);
 }
 tick();
-key.oninput=()=>feedback.textContent='';
-form.onsubmit=async e=>{
+document.addEventListener('visibilitychange',()=>{if(document.body.classList.contains('locked'))tick()});
+find('early').onsubmit=async e=>{
  e.preventDefault();
- const encode=s=>new TextEncoder().encode(s);
- const value=key.value;
  try{
-  const secret=await crypto.subtle.importKey('raw',encode(value.trim().normalize('NFC')),'PBKDF2',false,['deriveBits']);
-  const result=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:encode('7c8968641d123e7d13428b1cedd2760e'),iterations:600000},secret,256);
-  if(value!==key.value||form.hidden)return;
-  if(Array.from(new Uint8Array(result),n=>n.toString(16).padStart(2,'0')).join('')==='e1cb897d40df823945d84f707140d89d9df03601ab28cb7c05a22b2696da4340'){
-   key.value='';form.hidden=true;notice.hidden=false;
-  }else{feedback.textContent='Esa no es. ¡Prueba otra vez!';key.select()}
- }catch{feedback.textContent='Abre la página con HTTPS en un navegador actualizado.'}
+ const bytes=new TextEncoder().encode(find('password').value.trim());
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ if(hash==='7b7dc48aef6dcc0bde822aed93fe8a520f2a9368891fe462e51e547024c025c5')unlock();
+ else{chime('error');find('feedback').textContent='Esa no es. Prueba otra vez.';find('password').select()}
+ }catch{find('feedback').textContent='Abre el archivo en Chrome o Edge para usar la clave.'}
 };
-</script>
-</html>
-
+</script></body></html>
