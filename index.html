@@ -414,39 +414,17 @@ toggle.onclick=()=>{
  toggle.setAttribute('aria-pressed',String(visible));
  field.focus({preventScroll:true});
 };
-let checkedValue,valid=false;
-async function matches(value){
- const bytes=new TextEncoder().encode(value);
- const digest=await crypto.subtle.digest('SHA-256',bytes);
- return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')==='7b7dc48aef6dcc0bde822aed93fe8a520f2a9368891fe462e51e547024c025c5';
+const contrasena = "muermoson";
+function normalizarClave(value){
+ return value.normalize('NFC').replace(/[\s\u200B-\u200F\u2060]/gu,'').toLowerCase();
 }
-async function check(value){
- if(!window.crypto?.subtle)return false;
- const clean=value.normalize('NFC').replace(/[\u200B-\u200F\u2060]/g,'').trim().replace(/\s+/gu,' ');
- const lower=clean.toLowerCase();
- // Conserva también las claves antiguas con espacios o mayúsculas.
- for(const candidate of new Set([lower.replaceAll(' ',''),lower,clean,value.trim()])){
-  if(candidate && await matches(candidate))return true;
- }
- return false;
-}
-// Adelantar la comprobación permite ejecutar play() durante el toque en Entrar.
-field.addEventListener('input',async()=>{
- const value=field.value;
- if(value.length>=4)prepareVideo();
- const result=await check(value);
- if(field.value===value){checkedValue=value;valid=result}
+field.addEventListener('input',()=>{
+ if(field.value.length>=4)prepareVideo();
 });
-find('early').onsubmit=async e=>{
+find('early').onsubmit=e=>{
  e.preventDefault();
- if(!window.crypto?.subtle){
-  find('feedback').textContent='No se puede comprobar la contraseña. Abre la página con HTTPS en un navegador actualizado.';
-  return;
- }
- const value=field.value;
- const correct=value===checkedValue?valid:await check(value);
- if(field.value!==value||find('early').hidden)return;
- if(!correct){
+ if(find('early').hidden)return;
+ if(normalizarClave(field.value)!==normalizarClave(contrasena)){
   chime('error');find('feedback').textContent='Esa no es. Prueba otra vez.';field.select();
   return;
  }
