@@ -80,6 +80,11 @@ body.locked,.locked #premiere{background:var(--paper);color:var(--ink)}
 #early input::placeholder{color:var(--muted)}
 #early button,#early button:hover{border-radius:0;background:var(--accent);color:var(--button);height:46px;width:54px;font:26px Arial;transform:none}
 #early button:hover{filter:brightness(1.12)}
+#early #showPassword{background:transparent;color:var(--ink);width:44px;display:grid;place-items:center}
+#showPassword svg{width:22px;height:22px}
+#showPassword[aria-pressed=false] .slash{display:none}
+#password::-ms-reveal{display:none}
+#early input{padding:0 4px 0 12px}
 #feedback{color:var(--accent)}
 [data-theme=johnson] h1{font:900 clamp(32px,min(10.8vw,9.5vh),90px)/1 'Arial Black',Arial,sans-serif;letter-spacing:-.045em;text-transform:uppercase}
 [data-theme=johnson] .opening p{font:normal clamp(16px,2.2vw,22px)/1.25 Arial;letter-spacing:-.03em}
@@ -152,7 +157,7 @@ body.locked,.locked #premiere{background:var(--paper);color:var(--ink)}
   <div id="digits" role="timer" aria-live="off"></div>
   <form id="early" autocomplete="off">
    <label for="password">Si adivináis la contraseña os doy un pin</label>
-   <div><input id="password" type="password" autocomplete="off" placeholder="Contraseña" required maxlength="100" spellcheck="false"><button aria-label="Entrar">→</button></div>
+   <div><input id="password" autocapitalize="none" autocorrect="off" type="password" autocomplete="off" placeholder="Contraseña" required maxlength="100" spellcheck="false"><button id="showPassword" type="button" aria-label="Mostrar contraseña" aria-controls="password" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg></button><button type="submit" aria-label="Entrar">→</button></div>
    <small role="status" id="feedback"></small>
   </form><p id="notice" role="status" hidden>Hay una cuenta atrás por algo, chicos.</p>
  </div>
@@ -402,11 +407,28 @@ function prepareVideo(){
  if(!player.src)player.src='./sorpresa.mp4';
 }
 const field=find('password');
+const toggle=find('showPassword');
+toggle.onclick=()=>{
+ const visible=field.type==='password';
+ field.type=visible?'text':'password';
+ toggle.setAttribute('aria-pressed',String(visible));
+ field.focus({preventScroll:true});
+};
 let checkedValue,valid=false;
-async function check(value){
- const bytes=new TextEncoder().encode(value.trim());
+async function matches(value){
+ const bytes=new TextEncoder().encode(value);
  const digest=await crypto.subtle.digest('SHA-256',bytes);
  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')==='7b7dc48aef6dcc0bde822aed93fe8a520f2a9368891fe462e51e547024c025c5';
+}
+async function check(value){
+ if(!window.crypto?.subtle)return false;
+ const clean=value.normalize('NFC').replace(/[\u200B-\u200F\u2060]/g,'').trim().replace(/\s+/gu,' ');
+ const lower=clean.toLowerCase();
+ // Conserva también las claves antiguas con espacios o mayúsculas.
+ for(const candidate of new Set([lower.replaceAll(' ',''),lower,clean,value.trim()])){
+  if(candidate && await matches(candidate))return true;
+ }
+ return false;
 }
 // Adelantar la comprobación permite ejecutar play() durante el toque en Entrar.
 field.addEventListener('input',async()=>{
@@ -417,6 +439,10 @@ field.addEventListener('input',async()=>{
 });
 find('early').onsubmit=async e=>{
  e.preventDefault();
+ if(!window.crypto?.subtle){
+  find('feedback').textContent='No se puede comprobar la contraseña. Abre la página con HTTPS en un navegador actualizado.';
+  return;
+ }
  const value=field.value;
  const correct=value===checkedValue?valid:await check(value);
  if(field.value!==value||find('early').hidden)return;
@@ -426,7 +452,7 @@ find('early').onsubmit=async e=>{
  }
  unlock();
  const opening=document.querySelector('.opening');
- opening.querySelector('.art').style.display='none';
+ opening.querySelector('.art, .post, .fiesta').style.display='none';
  opening.querySelector('h1').hidden=true;
  opening.querySelector('h1 + p').hidden=true;
  find('audioSwitch').style.display='none';
